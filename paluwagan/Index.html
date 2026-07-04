@@ -463,28 +463,6 @@ input,select{font-size:16px}
       </details>
     </div>
 
-    <!-- ----- ACCOUNT SETTINGS (any logged-in user) ----- -->
-    <div id="settingsView" class="hidden">
-      <div class="section-label">Account settings</div>
-      <div class="two-col">
-        <div class="card">
-          <div class="stat-lbl">Profile photo</div>
-          <div class="profile-row" style="margin-top:12px">
-            <span id="setAvatar"></span>
-            <button class="btn btn-ghost btn-sm" id="btnChangePhoto">Change photo</button>
-          </div>
-          <div class="stat-sub" style="margin-top:10px">JPG or PNG — it's resized to a small square automatically.</div>
-        </div>
-        <div class="card">
-          <div class="stat-lbl" style="margin-bottom:12px">Change password</div>
-          <div class="field"><label for="cpCurrent">Current password</label><input id="cpCurrent" type="password" autocomplete="current-password"></div>
-          <div class="field"><label for="cpNew">New password</label><input id="cpNew" type="password" autocomplete="new-password" placeholder="min. 6 characters"></div>
-          <div class="field"><label for="cpConfirm">Confirm new password</label><input id="cpConfirm" type="password" autocomplete="new-password"></div>
-          <div id="cpError" class="error-box hidden"></div>
-          <button class="btn btn-primary" id="btnChangePass" style="width:auto">Update password</button>
-        </div>
-      </div>
-    </div>
     <input type="file" id="photoInput" accept="image/*" class="hidden">
   </main>
 </div>
@@ -517,6 +495,34 @@ input,select{font-size:16px}
     <div class="modal-actions">
       <button class="btn btn-ghost" id="modalCancel">Cancel</button>
       <button class="btn" id="modalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ACCOUNT SETTINGS MODAL ==================== -->
+<div id="settingsBack" class="modal-back hidden">
+  <div class="modal">
+    <h3>Account settings</h3>
+    <p class="m-sub">Update your profile photo or password.</p>
+
+    <div class="stat-lbl">Profile photo</div>
+    <div class="profile-row" style="margin-top:12px">
+      <span id="setAvatar"></span>
+      <button class="btn btn-ghost btn-sm" id="btnChangePhoto">Change photo</button>
+    </div>
+    <div class="stat-sub" style="margin:10px 0 18px">JPG or PNG — it's resized to a small square automatically.</div>
+
+    <div style="border-top:1px dashed var(--rule);padding-top:16px">
+      <div class="stat-lbl" style="margin-bottom:12px">Change password</div>
+      <div class="field"><label for="cpCurrent">Current password</label><input id="cpCurrent" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="cpNew">New password</label><input id="cpNew" type="password" autocomplete="new-password" placeholder="min. 6 characters"></div>
+      <div class="field"><label for="cpConfirm">Confirm new password</label><input id="cpConfirm" type="password" autocomplete="new-password"></div>
+      <div id="cpError" class="error-box hidden"></div>
+      <button class="btn btn-primary" id="btnChangePass" style="width:100%">Update password</button>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="btnCloseSettings">Close</button>
     </div>
   </div>
 </div>
@@ -636,7 +642,7 @@ $('btnLogout').addEventListener('click', function(){
   $('viewApp').classList.add('hidden');
   $('memberView').classList.add('hidden');
   $('adminView').classList.add('hidden');
-  $('settingsView').classList.add('hidden');
+  $('settingsBack').classList.add('hidden');
   $('viewLogin').classList.remove('hidden');
 });
 
@@ -875,11 +881,12 @@ function showSettings(photo,name){
 }
 
 $('btnSettings').addEventListener('click', function(){
-  var sv=$('settingsView');
-  var opening = sv.classList.contains('hidden');
-  sv.classList.toggle('hidden');
-  if(opening) sv.scrollIntoView({behavior:'smooth',block:'start'});
+  hideErr($('cpError'));
+  $('cpCurrent').value=''; $('cpNew').value=''; $('cpConfirm').value='';
+  $('settingsBack').classList.remove('hidden');
 });
+$('btnCloseSettings').addEventListener('click', function(){ $('settingsBack').classList.add('hidden'); });
+$('settingsBack').addEventListener('click', function(e){ if(e.target===this) $('settingsBack').classList.add('hidden'); });
 
 $('btnChangePhoto').addEventListener('click', function(){ pickPhoto(null); });
 
